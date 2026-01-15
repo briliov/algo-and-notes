@@ -16,6 +16,7 @@ def valid_mountain_array(mountain_array: array) -> bool:
         # Получаю текущие координаты
         current: int = mountain_array[index]
         previous: int = mountain_array[index - 1]
+        pre_previous: int = mountain_array[index - 2]
 
         # Проверка на одну длинну
         if current == previous:
@@ -23,6 +24,7 @@ def valid_mountain_array(mountain_array: array) -> bool:
 
         # Выясняю текущее направление
         current_direction: str = "up" if current > previous else "down"
+        previous_direction: str = "up" if previous > pre_previous else "down"
 
         # Если текущее направление не равно предыдущему и предыдущее ещё
         # не менялось, тогда переключаю
