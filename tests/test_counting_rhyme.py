@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.counting_rhyme import counting_rhyme
+from tasks.counting_rhyme import counting_rhyme_recursion, counting_rhyme_cycle
 
 
 @pytest.fixture(params=[
@@ -20,15 +20,18 @@ from tasks.counting_rhyme import counting_rhyme
                 )
 def fixture(request):
     data, result = request.param
-    print('\n  Test values\n---------------')
-    print(f"Data = {data}\nResult = {result}")
-    yield request.param
-    print('\n')
-
-
-def test_result(fixture):
-    data, result = fixture
     applicants_count, bar = data
-    applicants = [number + 1 for number in range(applicants_count)]
-    assert counting_rhyme(applicants, bar) == result, \
+    applicants = [number for number in range(1, applicants_count + 1)]
+    yield applicants, bar, result
+
+
+def test_cycle(fixture):
+    applicants, bar, result = fixture
+    assert counting_rhyme_cycle(applicants, bar) == result, \
+        'Ответ не соответствует действительному.'
+
+
+def test_recursion(fixture):
+    applicants, bar, result = fixture
+    assert counting_rhyme_recursion(applicants, bar) == result, \
         'Ответ не соответствует действительному.'
