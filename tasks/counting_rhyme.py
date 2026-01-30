@@ -24,18 +24,15 @@ def counting_rhyme_cycle(applicants: list[int],
     return applicants[0]
 
 
-# if __name__ == "__main__":
-#     stroke_1: str = sys.stdin.readline().rstrip()
-#     stroke_2: str = sys.stdin.readline().rstrip()
-
-#     applicants_count: int = int(stroke_1)
-#     applicants: list[int] = [number + 1 for number in range(applicants_count)]
-#     bars: int = int(stroke_2)
-
-#     winner: int = counting_rhyme_recursion(applicants, bars)
-
-#     result: str = str(winner)
-#     sys.stdout.write(str(result))
-
 if __name__ == "__main__":
-    counting_rhyme_cycle([number for number in range(1, 6)], 2)
+    stroke_1: str = sys.stdin.readline().rstrip()
+    stroke_2: str = sys.stdin.readline().rstrip()
+
+    applicants_count: int = int(stroke_1)
+    applicants: list[int] = [number + 1 for number in range(applicants_count)]
+    bars: int = int(stroke_2)
+
+    winner: int = counting_rhyme_recursion(applicants, bars)
+
+    result: str = str(winner)
+    sys.stdout.write(str(result))
