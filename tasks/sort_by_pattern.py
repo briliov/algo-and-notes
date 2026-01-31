@@ -14,22 +14,12 @@ def insertion_sort(arr: list[int]) -> list[int]:
 
 def template_insertion_sort(containers: list[int], 
                             template: list[int]) -> list[int]:
-    for current_container_index in range(1, len(containers)):
-        current_container = containers[current_container_index]
-        current_container_template_index = template.index(current_container)
-        template_prev_containers: list[int] = (
-            [current_container] if (current_container_template_index - 1) < 0
-            else template[0:current_container_template_index + 1])
-        prev_container_index = current_container_index - 1
-        prev_container = containers[prev_container_index]
-        while (prev_container_index >= 0 and
-                prev_container not in template_prev_containers):
-            containers[prev_container_index + 1] = containers[prev_container_index]
-            prev_container_index -= 1
-            prev_container = containers[prev_container_index]
-        else:
-            containers[prev_container_index + 1] = current_container
-    return containers
+    result = []
+    for example in template:
+        for container in containers:
+            if container == example:
+                result.append(container)
+    return result
 
 
 def get_sorted_containers(containers: list[int],
