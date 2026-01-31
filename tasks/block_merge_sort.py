@@ -12,7 +12,7 @@ def block_merge_sort(arr: list[int]):
         if r == i:
             count += 1
             r = -1
-    
+
     return count
 
 
