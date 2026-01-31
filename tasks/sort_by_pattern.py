@@ -12,7 +12,7 @@ def insertion_sort(arr: list[int]) -> list[int]:
     return arr
 
 
-def template_insertion_sort(containers: list[int], 
+def template_insertion_sort(containers: list[int],
                             template: list[int]) -> list[int]:
     result = []
     for example in template:
