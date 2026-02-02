@@ -2,25 +2,29 @@
 
 import sys
 
-NUMBERS = '1234567890'
+NUMBERS = set('0123456789')
 
 
 def deshifrator(stroke: str) -> str:
-    """Дешефрует строку заменой в в последовательности."""
-    while ']' in stroke[:]:
-        right_bracket_index: int = stroke.index(']')
-        left_bracket_index: int = stroke[:right_bracket_index].rfind('[')
+    """Раскрывает сжатые инструкции для марсохода."""
+    stack: list = []
+    current_number = 0
+    current_stroke = ""
 
-        number_start_index: int = left_bracket_index - 1
-        number: str = ''
-        while stroke[number_start_index] in NUMBERS and number_start_index >= 0:
-            number = stroke[number_start_index] + number
-            number_start_index -= 1
+    for char in stroke:
+        if char in NUMBERS:
+            current_number = current_number * 10 + int(char)
+        elif char == '[':
+            stack.append((current_stroke, current_number))
+            current_stroke = ""
+            current_number = 0
+        elif char == ']':
+            prev_stroke, repeat_count = stack.pop()
+            current_stroke = prev_stroke + current_stroke * repeat_count
+        else:
+            current_stroke += char
 
-        new_stroke_part = int(number) * stroke[left_bracket_index+1:right_bracket_index]
-
-        stroke = stroke[:number_start_index+1] + new_stroke_part + stroke[right_bracket_index+1:]
-    return stroke
+    return current_stroke
 
 
 if __name__ == "__main__":
