@@ -1,14 +1,13 @@
 # 156287632
 
 import sys
-from typing import List, Tuple
 
 NUMBERS = set('0123456789')
 
 
 def deshifrator(stroke: str) -> str:
     '''Раскрывает сжатые инструкции для марсохода.'''
-    stack: List[Tuple[str, str]] = []
+    stack: list[tuple[str, str]] = []
     current_stroke = current_number = ''
 
     for char in stroke:
