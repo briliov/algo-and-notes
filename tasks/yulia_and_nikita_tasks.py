@@ -1,15 +1,16 @@
 import sys
 
 
+def solution(input_value: str) -> str:
+    a, b = map(int, input_value.split())
+    output_value: int = a + b
+    return str(output_value)
+
+
 def main():
-    """
-    Пример ввода и вывода числа n, где -10^9 < n < 10^9:
-    n = int(input())
-    print(n)
-    """
-    a: int = int(sys.stdin.readline())
-    b: int = int(sys.stdin.readline())
-    print(a+b)
+    input_value: str = sys.stdin.readline()
+    output_value: str = solution(input_value)
+    sys.stdout.write(output_value)
 
 
 if __name__ == '__main__':
