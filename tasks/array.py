@@ -6,6 +6,7 @@ class Node:
 
 def find(head: Node, index: int) -> Node:
     """По индексу в последовательности возращает ноду."""
+    index -= 1  # Понижаю индекс до математическрй логики, потому что в запросах это ...
     if index < 0:
         raise ValueError(f'Index must be positive value, not {index}')
     current_index, current_node = 0, head
@@ -24,7 +25,7 @@ def delete(head: Node, index: int) -> Node | None:
     try:
         previous_node: Node | None = find(head, index - 1)
     except ValueError:
-        previous_node: Node | None = None
+        previous_node = None
 
     if previous_node and node_for_delete.next:
         previous_node.next = node_for_delete.next
@@ -60,15 +61,43 @@ def show(head: Node):
     return nodes_values
 
 
-if __name__ == "__main__":
-    node_third = Node('third')
-    node_second = Node('second', next=node_third)
-    head_first = Node('first', next=node_second)
+def get_command() -> list[int]:
+    """Получение команды из ввода и вывод её в виде списка."""
+    requast: str = input('Введите текущий запрос: ')  # Получаю запрос из ввода
+    command: list[int] = [int(number) for number in requast.split()]  # Формирую команду
+    return command
 
-    node_2_5 = Node('2and5')
 
-    for _ in range(0, 3):
-        try:
-            head: Node | None = delete(head_first, index=0)
-        except Exception as E:
-            print(E)
+def main():
+    """Обрабатывает всю логику задачи."""
+    # Получаю количество запросов
+    requast_numbers: int = int(input('Введите количество запросов:'))
+    # Формирую голову по первому запросу
+    first_command: list[int] = get_command()  # Из первого запроса получаю голову
+    head: Node = Node(first_command[2])
+    # Перебираю запросы
+    for _ in range(requast_numbers):
+        # Получаю команду
+        command: list[int] = get_command()
+        # Сверяю команду и получаю результат
+        match command[0]:
+            case 1:  # Запрос 1-типа: добавить число y после x-ого числа в списке. Если x=0, то нужно сделать число y y новым началом списка
+                x: int = command[1]  # Куда вставлять
+                y: int = command[2]  # Что вставлять
+                head: Node | None = add(head=head, previous_node_index=x, new_element=y)
+            case 2:  # Запрос 2-типа: вывод числа, который находиться на позиции x
+                x: int = command[1]
+                target: Node | None = find(head=head, index=x)
+                print(target.element)
+            case 3:  # Запрос 3-типа: удалить число, которое находится на позиции x в списке
+                x: int = command[1]
+                head: Node | None = delete(head=head, index=x)
+
+
+"""
+Проблема в том, что фактически нет новой головыб когда удаляется единственная нода.
+"""
+
+
+if __name__ == '__main__':
+    main()
