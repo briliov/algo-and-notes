@@ -1,0 +1,22 @@
+line-length = 79
+exclude = [".venv", ".git", ".ipynb_checkpoints"]
+
+[lint]
+select = ["E", "F", "I", "D", "Q", "T20"]
+ignore = ["D100", "D104", "D203", "D213"]
+
+[lint.per-file-ignores]
+"studying/**" = ["T201"]
+"tests/**" = ["D", "T201"]
+
+[lint.isort]
+force-single-line = false
+combine-as-imports = true
+
+[lint.flake8-quotes]
+inline-quotes = "single"
+multiline-quotes = "double"
+docstring-quotes = "double"
+
+[format]
+quote-style = "single"
