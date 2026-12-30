@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.irregular_mountains import valid_mountain_array
+from platforms.yandex_contest.python.irregular_mountains import valid_mountain_array
 
 
 @pytest.fixture(params=[

@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.block_merge_sort import block_merge_sort
+from platforms.yandex_contest.python.block_merge_sort import block_merge_sort
 
 
 @pytest.fixture(params=[

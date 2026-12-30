@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.insert_index import get_insert_index
+from platforms.yandex_contest.python.insert_index import get_insert_index
 
 
 @pytest.fixture(params=[

@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.list_growing import solution
+from platforms.yandex_contest.python.list_growing import solution
 
 
 @pytest.fixture(params=[

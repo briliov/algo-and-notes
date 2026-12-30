@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.lowest_count import lowest_count
+from platforms.yandex_contest.python.lowest_count import lowest_count
 
 
 @pytest.fixture(params=[

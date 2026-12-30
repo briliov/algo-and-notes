@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.encrypted_instructions import deshifrator
+from platforms.yandex_contest.python.encrypted_instructions import deshifrator
 
 
 @pytest.fixture(params=[

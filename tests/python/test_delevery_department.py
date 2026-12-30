@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.delivery_department import minimal_platform_count
+from platforms.yandex_contest.python.delivery_department import minimal_platform_count
 
 
 @pytest.fixture(params=[

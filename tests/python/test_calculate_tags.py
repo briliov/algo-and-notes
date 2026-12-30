@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.calculate_tags import solution
+from platforms.yandex_contest.python.calculate_tags import solution
 
 
 @pytest.fixture(params=[

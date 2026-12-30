@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.array import Node, find, delete, add
+from platforms.yandex_contest.python.array import Node, find, delete, add
 
 
 @pytest.fixture()

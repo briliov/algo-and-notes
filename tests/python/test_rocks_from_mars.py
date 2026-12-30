@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.rocks_from_mars import get_orders
+from platforms.yandex_contest.python.rocks_from_mars import get_orders
 
 
 @pytest.fixture(params=[

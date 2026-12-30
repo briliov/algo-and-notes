@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.yulia_and_nikita_tasks import solution
+from platforms.yandex_contest.python.yulia_and_nikita_tasks import solution
 
 
 @pytest.fixture(params=[

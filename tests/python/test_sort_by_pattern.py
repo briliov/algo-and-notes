@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.sort_by_pattern import get_sorted_containers
+from platforms.yandex_contest.python.sort_by_pattern import get_sorted_containers
 
 
 @pytest.fixture(params=[

@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.bracket_sequence import is_correct_bracket_seq
+from platforms.yandex_contest.python.bracket_sequence import is_correct_bracket_seq
 
 
 @pytest.fixture(params=[

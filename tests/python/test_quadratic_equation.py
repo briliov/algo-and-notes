@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.quadratic_equation import solution
+from platforms.yandex_contest.python.quadratic_equation import solution
 
 
 @pytest.fixture(params=[

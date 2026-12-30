@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.substring import substring
+from platforms.yandex_contest.python.substring import substring
 
 
 @pytest.fixture(params=[

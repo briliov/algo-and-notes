@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.open_calculator import solution
+from platforms.yandex_contest.python.open_calculator import solution
 
 
 @pytest.fixture(params=[

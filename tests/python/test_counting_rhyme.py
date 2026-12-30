@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.counting_rhyme import counting_rhyme_recursion, counting_rhyme_cycle
+from platforms.yandex_contest.python.counting_rhyme import counting_rhyme_recursion, counting_rhyme_cycle
 
 
 @pytest.fixture(params=[

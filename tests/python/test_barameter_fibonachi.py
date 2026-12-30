@@ -1,6 +1,6 @@
 import pytest
 
-from tasks.barameter_fibonachi import barameter_fibonachi
+from platforms.yandex_contest.python.barameter_fibonachi import barameter_fibonachi
 
 
 @pytest.fixture(params=[
