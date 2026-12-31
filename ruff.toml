@@ -6,7 +6,7 @@ select = ["E", "F", "I", "D", "Q", "T20"]
 ignore = ["D100", "D104", "D203", "D213"]
 
 [lint.per-file-ignores]
-"notes/**" = ["T201"]
+"notes/**" = ["T201", "E402", "F811"]
 "tests/**" = ["D", "T201"]
 
 [lint.isort]
