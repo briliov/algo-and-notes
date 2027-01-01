@@ -1,4 +1,4 @@
-# A repository of everything I'm learning to become a successful programmer
+# A repository of everything I'm learning to become a successful engineer 
 
 <!-- TECH_STACK:START layout="inline" -->
 <p>
