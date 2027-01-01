@@ -1,4 +1,7 @@
-## A repository of everything I'm learning to become a successful programmer
+# A repository of everything I'm learning to become a successful programmer
+
+<!-- TECH_STACK:START layout="inline" -->
+<!-- TECH_STACK:END -->
 
 Repository show example how to write code.
 
